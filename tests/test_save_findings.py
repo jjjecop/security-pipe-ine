@@ -200,7 +200,7 @@ def test_create_scan_job_starts_queued():
 
 def run_job_with(monkeypatch, sast_ok, dep_ok):
     def collector(ok, fingerprint, tool):
-        def run(_):
+        def run(*_):
             if not ok:
                 raise RuntimeError("tool failed")
             return [make_normalized(fingerprint, tool=tool)]

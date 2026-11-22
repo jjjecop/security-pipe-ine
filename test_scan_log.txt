@@ -1,0 +1,48 @@
+===START 11:11:01.16=== 
+
+(process:16688): GLib-GIO-WARNING **: 11:11:18.992: Unexpectedly, UWP app `Microsoft.OutlookForWindows_1.2026.818.100_x64__8wekyb3d8bbwe' (AUMId `Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows') supports 5 extensions but has no verbs
+
+(process:16688): GLib-GIO-WARNING **: 11:11:19.283: Unexpectedly, UWP app `PythonSoftwareFoundation.PythonManager_26.4.240.0_x64__3847v3x7pw1km' (AUMId `PythonSoftwareFoundation.PythonManager_3847v3x7pw1km!Python.Exe') supports 4 extensions but has no verbs
+
+(process:16688): GLib-GIO-WARNING **: 11:11:19.283: Unexpectedly, UWP app `PythonSoftwareFoundation.PythonManager_26.4.240.0_x64__3847v3x7pw1km' (AUMId `PythonSoftwareFoundation.PythonManager_3847v3x7pw1km!Pythonw.Exe') supports 2 extensions but has no verbs
+
+(process:16688): GLib-GIO-WARNING **: 11:11:19.316: Unexpectedly, UWP app `DBeaverCorp.DBeaverCE_26.2.3.0_x64__1b7tdvn0p0f9y' (AUMId `DBeaverCorp.DBeaverCE_1b7tdvn0p0f9y!DBeaver') supports 1 extensions but has no verbs
+
+(process:16688): GLib-GIO-WARNING **: 11:11:19.331: Unexpectedly, UWP app `Clipchamp.Clipchamp_4.7.10220.0_x64__yxz26nhyzhsrt' (AUMId `Clipchamp.Clipchamp_yxz26nhyzhsrt!App') supports 41 extensions but has no verbs
+
+(process:16688): GLib-GIO-WARNING **: 11:11:19.546: Unexpectedly, UWP app `Microsoft.ScreenSketch_11.2609.15.0_x64__8wekyb3d8bbwe' (AUMId `Microsoft.ScreenSketch_8wekyb3d8bbwe!App') supports 29 extensions but has no verbs
+ใช้ Project เดิม id: 1
+สร้าง ScanJob id: 61 | สแกน: sast, dependency
+
+[semgrep] เริ่มสแกน (ScanRun id: 124)
+[semgrep] เพิ่มใหม่ 0 | อัปเดต 35 | แก้ไขแล้ว 0
+
+[trivy-dep] เริ่มสแกน (ScanRun id: 125)
+[trivy-dep] เพิ่มใหม่ 0 | อัปเดต 93 | แก้ไขแล้ว 0
+
+=== จับคู่ CWE -> OWASP Top 10 ===
+จำนวน Finding ที่ owasp_category ว่างอยู่: 15
+อัปเดตสำเร็จ: 0 รายการ
+หา mapping ไม่เจอ: 15 รายการ
+
+=== ดึงคะแนน EPSS จาก FIRST.org ===
+ดึง EPSS ได้ 102 CVE | อัปเดต risk score 203 จาก 213 finding
+
+=== สร้างรายงาน ===
+จำนวนแยกตาม severity: [('medium', 108), ('info', 34), ('critical', 24), ('high', 113), ('low', 60)]
+
+--- Top 5 Finding ที่อันตรายที่สุด ---
+nodejs-y18n: prototype pollution vulnerability | risk_score: 10.0  | tool: trivy-container, trivy-dep
+zlib: heap-based buffer over-read and overflow in inflate() in inflate.c via a large gzip header ext | risk_score: 9.98  | tool: trivy-container
+minimist: prototype pollution | risk_score: 9.54  | tool: trivy-container, trivy-dep
+nodejs-mixin-deep: prototype pollution in function mixin-deep | risk_score: 9.51  | tool: trivy-container, trivy-dep
+nodejs-set-value: prototype pollution in function set-value | risk_score: 9.47  | tool: trivy-container, trivy-dep
+
+สร้างรายงานสำเร็จที่ C:\Users\Jacop\OneDrive\Desktop\Endproject\Allprojects\Projects\reports\NodeGoat_20261118_111118
+  - dashboard.html (เปิดในเบราว์เซอร์)
+  - report.html
+  - security_report.pdf
+
+ScanJob 61 สถานะ: completed
+exit=0 
+===DONE 11:11:29.83=== 

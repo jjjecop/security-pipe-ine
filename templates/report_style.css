@@ -1,53 +1,234 @@
 @page {
-    size: A4 landscape;
-    margin: 1.5cm;
+    size: A4;
+    margin: 1.8cm 1.5cm 1.8cm;
+
+    @bottom-left {
+        content: "VulnCompass · รายงานผลการตรวจความปลอดภัย";
+        font-family: 'Leelawadee UI', Tahoma, Loma, Garuda, sans-serif;
+        font-size: 8pt;
+        color: #6b7280;
+    }
+
+    @bottom-right {
+        content: "หน้า " counter(page) " / " counter(pages);
+        font-family: 'Leelawadee UI', Tahoma, Loma, Garuda, sans-serif;
+        font-size: 8pt;
+        color: #6b7280;
+    }
 }
 
+/* Leelawadee UI และ Tahoma มีบน Windows ส่วน Loma และ Garuda มาจาก fonts-thai-tlwg ใน Docker image */
 body {
-    font-family: 'Tahoma', sans-serif;
-    margin: 40px;
+    font-family: 'Leelawadee UI', Tahoma, Loma, Garuda, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.55;
+    color: #111827;
+    margin: 0;
 }
 
-h1 {
-    color: #12203c;
-    border-bottom: 3px solid #1d4e89;
-    padding-bottom: 10px;
+h1 { margin: 2pt 0 10pt; font-size: 22pt; line-height: 1.3; color: #0f172a; }
+h2 { margin: 18pt 0 6pt; font-size: 13pt; color: #0f172a; break-after: avoid; }
+p { margin: 0 0 4pt; }
+table { width: 100%; border-collapse: collapse; }
+strong { font-weight: 700; }
+
+.muted { color: #6b7280; font-size: 8pt; }
+.mono { font-size: 8pt; overflow-wrap: anywhere; }
+.pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lead { color: #4b5563; margin-bottom: 8pt; }
+.new-page { break-before: page; margin-top: 0; }
+
+ul.plain { margin: 0 0 4pt; padding-left: 11pt; }
+ul.plain li { margin-bottom: 1pt; overflow-wrap: anywhere; }
+
+/* ---- หัวรายงาน ---- */
+.cover { border-bottom: 2pt solid #1d4ed8; padding-bottom: 8pt; margin-bottom: 12pt; }
+.brand { font-size: 9pt; font-weight: 700; letter-spacing: 0.5pt; color: #1d4ed8; }
+.meta { width: auto; }
+.meta th { text-align: left; font-weight: 400; color: #6b7280; padding: 1pt 14pt 1pt 0; }
+.meta td { font-weight: 700; padding: 1pt 0; }
+
+/* ---- สีตามระดับความรุนแรง ใช้ชุดเดียวกับหน้า Dashboard ---- */
+.sev-critical { border-left-color: #7f1d1d; }
+.sev-high { border-left-color: #dc2626; }
+.sev-medium { border-left-color: #f59e0b; }
+.sev-low { border-left-color: #2563eb; }
+.sev-info { border-left-color: #9ca3af; }
+.sev-none { border-left-color: #16a34a; }
+
+.verdict {
+    padding: 10pt 14pt;
+    background: #f3f4f6;
+    border-left-width: 5pt;
+    border-left-style: solid;
+    border-radius: 4pt;
 }
 
-.summary-box {
-    background-color: #eef2f7;
-    padding: 20px;
-    border-radius: 8px;
-    margin: 20px 0;
+.eyebrow { font-size: 8pt; color: #4b5563; }
+.verdict h2 { margin: 0 0 3pt; font-size: 17pt; }
+.verdict p { margin: 0; font-size: 10.5pt; }
+
+.tiles { margin-top: 8pt; border-collapse: separate; border-spacing: 5pt 0; margin-left: -5pt; width: calc(100% + 10pt); table-layout: fixed; }
+
+.tile {
+    vertical-align: top;
+    padding: 7pt 8pt;
+    background: #f9fafb;
+    border-left-width: 4pt;
+    border-left-style: solid;
+    border-radius: 4pt;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 20px 0;
-    table-layout: fixed;
-}
+.tile-label { font-size: 8.5pt; color: #4b5563; }
+.tile-value { font-size: 20pt; font-weight: 700; line-height: 1.25; }
+.tile-action { font-weight: 700; }
+.tile-meaning { font-size: 7.5pt; color: #4b5563; line-height: 1.45; }
 
-td {
-    padding: 8px;
-    border-bottom: 1px solid #cccccc;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    font-size: 10px;
-}
+.facts { margin-top: 8pt; table-layout: fixed; }
+.facts td { padding: 6pt 8pt; border: 0.75pt solid #e5e7eb; vertical-align: top; }
+.fact-value { font-size: 15pt; font-weight: 700; line-height: 1.3; }
+.fact-label { font-size: 8.5pt; color: #4b5563; }
 
-th {
-    background-color: #1d4e89;
-    color: white;
+/* ---- ตารางเครื่องมือ ---- */
+.tools th, .list th {
     text-align: left;
-    padding: 10px;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #374151;
+    padding: 5pt 6pt;
+    border-bottom: 1pt solid #9ca3af;
 }
 
-tr:nth-child(even) {
-    background-color: #f5f7fa;
+.tools td { padding: 6pt; border-bottom: 0.5pt solid #e5e7eb; vertical-align: middle; }
+.tools .c-part { width: 22%; }
+.tools .c-bar { width: 32%; }
+.bar-row { display: flex; align-items: center; }
+.bar-track { flex: 1; }
+.bar { height: 9pt; background: #1d4ed8; border-radius: 0 2pt 2pt 0; min-width: 1pt; }
+.bar-value { width: 28pt; text-align: right; font-weight: 700; }
+
+.howto { break-inside: avoid; }
+.howto h2 { margin-top: 0; }
+.howto table { table-layout: fixed; }
+.howto td { width: 50%; vertical-align: top; padding: 3pt 10pt 3pt 0; font-size: 8.5pt; color: #374151; }
+.howto strong { color: #111827; }
+
+/* ---- รายการที่ควรแก้ก่อน ---- */
+.priority {
+    margin-bottom: 8pt;
+    padding: 8pt 10pt;
+    border: 0.75pt solid #e5e7eb;
+    border-left-width: 4pt;
+    border-left-style: solid;
+    border-radius: 4pt;
+    break-inside: avoid;
 }
 
-h2 {
-    color: #1d4e89;
-    margin-top: 30px
+.priority-head { display: flex; align-items: baseline; }
+.rank { width: 18pt; font-size: 13pt; font-weight: 700; color: #6b7280; }
+.priority-title { flex: 1; font-size: 10.5pt; font-weight: 700; overflow-wrap: anywhere; }
+.priority-meta { margin: 3pt 0 5pt 18pt; }
+
+.badge, .chip {
+    display: inline-block;
+    padding: 0 5pt;
+    margin-right: 3pt;
+    font-size: 8pt;
+    background: #f3f4f6;
+    border-radius: 3pt;
 }
+
+.badge { border-left-width: 3pt; border-left-style: solid; font-weight: 700; }
+
+.split { table-layout: fixed; margin-left: 18pt; width: calc(100% - 18pt); }
+.split td { vertical-align: top; padding: 0 8pt 0 0; font-size: 8.5pt; }
+.split-label { font-size: 7.5pt; font-weight: 700; color: #6b7280; margin-bottom: 1pt; }
+
+/* ---- รายการทั้งหมด ---- */
+.list { table-layout: fixed; }
+.list thead { display: table-header-group; }
+.list tr { break-inside: avoid; }
+.list td { padding: 6pt; border-bottom: 0.5pt solid #e5e7eb; vertical-align: top; font-size: 8.5pt; overflow-wrap: anywhere; }
+.list .c-risk { width: 11%; }
+.list .c-title { width: 31%; }
+.list .c-where { width: 29%; }
+.list .c-fix { width: 29%; }
+.risk-value { font-size: 12pt; font-weight: 700; line-height: 1.3; }
+.list-title { font-weight: 700; font-size: 9pt; }
+
+/* ---- วิธีแก้ ---- */
+ol.steps { margin: 0 0 4pt; padding-left: 13pt; }
+ol.steps li { margin-bottom: 3pt; overflow-wrap: anywhere; }
+
+.cmd {
+    margin: 2pt 0 1pt;
+    padding: 2pt 5pt;
+    font-family: Consolas, 'DejaVu Sans Mono', monospace;
+    font-size: 7.5pt;
+    background: #f3f4f6;
+    border-radius: 2pt;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.warn { font-size: 7.5pt; color: #92400e; }
+.note { font-size: 8pt; color: #374151; padding-left: 7pt; border-left: 1.5pt solid #d1d5db; margin: 3pt 0; }
+.fix-label { font-size: 7.5pt; font-weight: 700; color: #6b7280; margin: 5pt 0 1pt; }
+.desc { font-size: 8pt; color: #374151; margin-bottom: 5pt; overflow-wrap: anywhere; }
+.step-head { font-weight: 700; }
+.where { font-size: 8pt; color: #374151; margin: 1pt 0 2pt; }
+.act { font-size: 8pt; margin-top: 3pt; }
+ol.steps li { margin-bottom: 6pt; }
+
+/* ---- แผนการแก้ ---- */
+.plan {
+    margin-bottom: 6pt;
+    padding: 6pt 10pt;
+    border: 0.75pt solid #e5e7eb;
+    border-left-width: 4pt;
+    border-left-style: solid;
+    border-radius: 4pt;
+    break-inside: avoid;
+}
+
+.plan-head { display: flex; align-items: baseline; }
+.plan-title { flex: 1; font-size: 10.5pt; font-weight: 700; }
+.plan-count { font-size: 8pt; color: #4b5563; white-space: nowrap; margin-left: 8pt; }
+.plan-body { margin-left: 18pt; font-size: 8.5pt; }
+.plan-body p { margin: 2pt 0; }
+
+.ref { font-weight: 700; color: #1d4ed8; }
+.list td p { margin: 0 0 2pt; }
+.info-list .c-title { width: 65%; }
+.info-list .c-count { width: 15%; }
+.info-list .c-tool { width: 20%; }
+
+
+/* ---- การ์ดช่องโหว่ 5 หัวข้อ ---- */
+.vcard {
+    margin-bottom: 9pt;
+    padding: 8pt 10pt;
+    border: 0.75pt solid #e5e7eb;
+    border-left-width: 4pt;
+    border-left-style: solid;
+    border-radius: 4pt;
+}
+
+.vcard-head { display: flex; align-items: baseline; break-after: avoid; }
+.vcard-title { flex: 1; font-size: 10.5pt; font-weight: 700; overflow-wrap: anywhere; }
+.vcard-meta { margin: 3pt 0 6pt 18pt; break-after: avoid; }
+.vsec { display: flex; border-top: 0.5pt solid #f0f0f0; padding: 4pt 0; break-inside: avoid; }
+.vlabel { width: 24mm; flex: none; font-size: 8pt; font-weight: 700; color: #1d4ed8; padding-right: 6pt; }
+.vbody { flex: 1; min-width: 0; font-size: 8.5pt; }
+.vbody p { margin: 0 0 2pt; overflow-wrap: anywhere; }
+.vbody ul.plain { margin: 0 0 2pt; }
+.wk { margin-bottom: 5pt; }
+.src { font-size: 7.5pt; font-weight: 700; color: #4b5563; }
+.url { font-size: 7pt; color: #6b7280; overflow-wrap: anywhere; }
+ul.refs { margin: 0; padding-left: 11pt; font-size: 7.5pt; }
+ul.refs li { overflow-wrap: anywhere; margin-bottom: 1pt; }
+.ref-label { font-weight: 700; color: #374151; }
+.tools .c-count { width: 14%; }
+.howto td { font-size: 8.5pt; }
+/* URL ยาว ๆ (เช่นลิงก์ commit) ต้องตัดบรรทัดได้ ไม่อย่างนั้นจะล้นขอบกระดาษ */
+.url, ul.refs li { word-break: break-all; }

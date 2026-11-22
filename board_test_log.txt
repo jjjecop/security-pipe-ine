@@ -1,0 +1,534 @@
+===START Wed 11/18/2026 13:25:37.09=== 
+ Container secpipeline-postgres Running 
+ Container secpipeline-redis Running 
+===BUILD board-year1=== 
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 227B 0.0s done
+#1 DONE 0.0s
+
+#2 [context certs] load .dockerignore
+#2 transferring certs: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22-bullseye
+#3 DONE 3.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [context certs] load from client
+#5 transferring certs: 245.82kB 0.0s done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 39.02kB 0.0s done
+#6 DONE 0.1s
+
+#7 [stage-0 1/5] FROM docker.io/library/node:22-bullseye@sha256:959fa6e5c12f4b08f58808f953c7a6a05f1f72629b57ef3a648b8809362fdad9
+#7 resolve docker.io/library/node:22-bullseye@sha256:959fa6e5c12f4b08f58808f953c7a6a05f1f72629b57ef3a648b8809362fdad9 0.0s done
+#7 DONE 0.1s
+
+#7 [stage-0 1/5] FROM docker.io/library/node:22-bullseye@sha256:959fa6e5c12f4b08f58808f953c7a6a05f1f72629b57ef3a648b8809362fdad9
+#7 sha256:2d35dae391833b4f011be68a2fc1d1e74cbced2be500c784a296f07e9c20626a 0B / 1.25MB 0.2s
+#7 sha256:53d3e953c0cf3fe54e6a01d1afe43e8fe7b6becc608b0b197d4eff1f48293788 0B / 447B 0.2s
+#7 sha256:53d3e953c0cf3fe54e6a01d1afe43e8fe7b6becc608b0b197d4eff1f48293788 447B / 447B 0.3s done
+#7 sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 0B / 58.55MB 0.2s
+#7 sha256:485f8243de1820a7136907ba6b4210ffaab43b856f5485c6857c3fc8df724bf7 0B / 4.09kB 0.2s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 0B / 197.40MB 0.2s
+#7 sha256:2d35dae391833b4f011be68a2fc1d1e74cbced2be500c784a296f07e9c20626a 1.25MB / 1.25MB 0.7s done
+#7 sha256:485f8243de1820a7136907ba6b4210ffaab43b856f5485c6857c3fc8df724bf7 4.09kB / 4.09kB 0.9s done
+#7 sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98 0B / 54.74MB 0.2s
+#7 sha256:5909957719ab662a311099b46df8f146fbe5be5ec749fa12615589aaf221b5b8 0B / 15.81MB 0.2s
+#7 sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 3.15MB / 58.55MB 1.1s
+#7 sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 6.29MB / 58.55MB 1.2s
+#7 sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98 4.19MB / 54.74MB 0.8s
+#7 sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 11.53MB / 58.55MB 1.5s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 11.53MB / 197.40MB 1.4s
+#7 sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98 8.39MB / 54.74MB 1.1s
+#7 sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 15.73MB / 58.55MB 1.8s
+#7 sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98 11.53MB / 54.74MB 1.4s
+#7 sha256:5909957719ab662a311099b46df8f146fbe5be5ec749fa12615589aaf221b5b8 1.05MB / 15.81MB 1.2s
+#7 sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 19.92MB / 58.55MB 2.1s
+#7 sha256:5909957719ab662a311099b46df8f146fbe5be5ec749fa12615589aaf221b5b8 2.10MB / 15.81MB 1.4s
+#7 sha256:5909957719ab662a311099b46df8f146fbe5be5ec749fa12615589aaf221b5b8 4.19MB / 15.81MB 1.5s
+#7 sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 24.12MB / 58.55MB 2.4s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 22.02MB / 197.40MB 2.1s
+#7 sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98 14.68MB / 54.74MB 1.8s
+#7 sha256:5909957719ab662a311099b46df8f146fbe5be5ec749fa12615589aaf221b5b8 5.24MB / 15.81MB 1.7s
+#7 sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 27.26MB / 58.55MB 2.7s
+#7 sha256:5909957719ab662a311099b46df8f146fbe5be5ec749fa12615589aaf221b5b8 7.34MB / 15.81MB 2.0s
+#7 sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98 17.83MB / 54.74MB 2.3s
+#7 sha256:5909957719ab662a311099b46df8f146fbe5be5ec749fa12615589aaf221b5b8 8.39MB / 15.81MB 2.1s
+#7 sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 31.46MB / 58.55MB 3.0s
+#7 sha256:5909957719ab662a311099b46df8f146fbe5be5ec749fa12615589aaf221b5b8 9.44MB / 15.81MB 2.3s
+#7 sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 34.60MB / 58.55MB 3.2s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 32.51MB / 197.40MB 2.9s
+#7 sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98 20.97MB / 54.74MB 2.6s
+#7 sha256:5909957719ab662a311099b46df8f146fbe5be5ec749fa12615589aaf221b5b8 10.49MB / 15.81MB 2.4s
+#7 sha256:5909957719ab662a311099b46df8f146fbe5be5ec749fa12615589aaf221b5b8 11.53MB / 15.81MB 2.6s
+#7 sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 38.80MB / 58.55MB 3.5s
+#7 sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98 26.21MB / 54.74MB 3.0s
+#7 sha256:5909957719ab662a311099b46df8f146fbe5be5ec749fa12615589aaf221b5b8 13.63MB / 15.81MB 2.9s
+#7 sha256:5909957719ab662a311099b46df8f146fbe5be5ec749fa12615589aaf221b5b8 14.68MB / 15.81MB 3.0s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 42.99MB / 197.40MB 3.8s
+#7 sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98 32.51MB / 54.74MB 3.5s
+#7 sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 42.99MB / 58.55MB 4.2s
+#7 sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98 36.70MB / 54.74MB 3.8s
+#7 sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 47.19MB / 58.55MB 4.5s
+#7 sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98 40.89MB / 54.74MB 4.1s
+#7 sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 51.38MB / 58.55MB 4.8s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 53.48MB / 197.40MB 4.5s
+#7 sha256:5909957719ab662a311099b46df8f146fbe5be5ec749fa12615589aaf221b5b8 15.81MB / 15.81MB 4.1s done
+#7 sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 55.57MB / 58.55MB 5.1s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 65.01MB / 197.40MB 5.0s
+#7 sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847 0B / 53.78MB 0.2s
+#7 sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98 46.14MB / 54.74MB 4.8s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 76.55MB / 197.40MB 5.6s
+#7 sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98 50.33MB / 54.74MB 5.1s
+#7 sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847 4.19MB / 53.78MB 0.8s
+#7 sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 58.55MB / 58.55MB 5.8s done
+#7 sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98 53.48MB / 54.74MB 5.4s
+#7 sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847 8.39MB / 53.78MB 1.1s
+#7 sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847 12.58MB / 53.78MB 1.2s
+#7 sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847 15.73MB / 53.78MB 1.4s
+#7 sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98 54.74MB / 54.74MB 5.8s done
+#7 sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847 18.87MB / 53.78MB 1.5s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 87.03MB / 197.40MB 6.5s
+#7 sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847 22.02MB / 53.78MB 1.7s
+#7 sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847 27.26MB / 53.78MB 2.0s
+#7 sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847 33.55MB / 53.78MB 2.3s
+#7 sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847 36.70MB / 53.78MB 2.4s
+#7 sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847 40.89MB / 53.78MB 2.6s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 97.52MB / 197.40MB 7.5s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 108.00MB / 197.40MB 8.4s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 118.49MB / 197.40MB 9.2s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 130.02MB / 197.40MB 10.1s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 140.51MB / 197.40MB 11.0s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 152.04MB / 197.40MB 11.9s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 162.53MB / 197.40MB 12.5s
+#7 sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847 41.94MB / 53.78MB 7.7s
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 173.02MB / 197.40MB 13.4s
+#7 sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847 45.09MB / 53.78MB 8.6s
+#7 sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847 49.28MB / 53.78MB 8.7s
+#7 sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847 53.78MB / 53.78MB 8.8s done
+#7 extracting sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 183.50MB / 197.40MB 14.1s
+#7 extracting sha256:94b0efe6d4f788b1b894c04a6c6885d53a41bcd0b85757fffacd2bc4de142847 1.0s done
+#7 extracting sha256:5909957719ab662a311099b46df8f146fbe5be5ec749fa12615589aaf221b5b8
+#7 extracting sha256:5909957719ab662a311099b46df8f146fbe5be5ec749fa12615589aaf221b5b8 0.2s done
+#7 extracting sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 193.99MB / 197.40MB 15.0s
+#7 extracting sha256:9f735ad8e196ddab59dc182a0d1821e340e843e689d0287b68a2a2c51eba6a98 1.0s done
+#7 sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 197.40MB / 197.40MB 16.3s done
+#7 extracting sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f
+#7 extracting sha256:22f310c6a2419cfd070257b21061b096e505b28e074fc07883728a7ac0e55d7f 2.7s done
+#7 DONE 19.4s
+
+#7 [stage-0 1/5] FROM docker.io/library/node:22-bullseye@sha256:959fa6e5c12f4b08f58808f953c7a6a05f1f72629b57ef3a648b8809362fdad9
+#7 extracting sha256:485f8243de1820a7136907ba6b4210ffaab43b856f5485c6857c3fc8df724bf7 0.0s done
+#7 extracting sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043
+#7 extracting sha256:b07a7927776e590d4e016abc8105a5a1e81e76a18056655b7faf82837b870043 1.5s done
+#7 extracting sha256:2d35dae391833b4f011be68a2fc1d1e74cbced2be500c784a296f07e9c20626a
+#7 extracting sha256:2d35dae391833b4f011be68a2fc1d1e74cbced2be500c784a296f07e9c20626a 0.0s done
+#7 extracting sha256:53d3e953c0cf3fe54e6a01d1afe43e8fe7b6becc608b0b197d4eff1f48293788 0.0s done
+#7 DONE 21.0s
+
+#8 [stage-0 2/5] WORKDIR /app
+#8 DONE 4.1s
+
+#9 [stage-0 3/5] COPY --from=certs ca-bundle.pem /tmp/ca-bundle.pem
+#9 DONE 0.0s
+
+#10 [stage-0 4/5] COPY . .
+#10 DONE 0.0s
+
+#11 [stage-0 5/5] RUN NODE_EXTRA_CA_CERTS=/tmp/ca-bundle.pem npm install
+#11 1.262 
+#11 1.262 added 58 packages, and audited 59 packages in 1s
+#11 1.262 
+#11 1.262 1 package is looking for funding
+#11 1.262   run `npm fund` for details
+#11 1.270 
+#11 1.270 11 vulnerabilities (5 low, 5 high, 1 critical)
+#11 1.270 
+#11 1.270 To address issues that do not require attention, run:
+#11 1.270   npm audit fix
+#11 1.270 
+#11 1.270 To address all issues (including breaking changes), run:
+#11 1.270   npm audit fix --force
+#11 1.270 
+#11 1.270 Run `npm audit` for details.
+#11 1.271 npm notice
+#11 1.271 npm notice New major version of npm available! 10.9.8 -> 12.2.3
+#11 1.271 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#11 1.271 npm notice To update run: npm install -g npm@12.2.3
+#11 1.271 npm notice
+#11 DONE 1.4s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.3s done
+#12 exporting manifest sha256:7e64306204e804272dfbd121b99edef84204771f04f7d2b098be3554d0817b26 done
+#12 exporting config sha256:8897a2d823097432dc9f7f3baf80694148d2c7b4615202c5bcf004878ecf2ac2 0.0s done
+#12 exporting attestation manifest sha256:e98fbb354284e539a64361bad915fe4973a62a56027ddc00d8ecac58aaf14dca 0.0s done
+#12 exporting manifest list sha256:8420e3291387c38ac49ce37711d25e5b03a83877e594b1e08e7470d039f1fc40 done
+#12 naming to docker.io/library/board-year1:test done
+#12 unpacking to docker.io/library/board-year1:test
+#12 unpacking to docker.io/library/board-year1:test 0.3s done
+#12 DONE 0.7s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/qq5hazmvleqxrp1bwrrfgosq1
+build_exit=0 
+===BUILD board-year4=== 
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 295B done
+#1 DONE 0.0s
+
+#2 [context certs] load .dockerignore
+#2 transferring certs: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 1.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 67B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 54.11kB done
+#5 DONE 0.0s
+
+#6 [context certs] load from client
+#6 transferring certs: 245.82kB 0.0s done
+#6 DONE 0.1s
+
+#7 [stage-0 1/6] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#7 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.0s done
+#7 sha256:177fffbd7f516ce769745a38154a76ab1cc31d9f87f1c4ea5e448f6548fea4c4 0B / 443B 0.2s
+#7 sha256:e868d1035e5072f0e369d44b840e8532b9500f7cc74aa8c908ccd2e1b9898eb3 0B / 1.26MB 0.2s
+#7 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 0B / 56.25MB 0.2s
+#7 sha256:177fffbd7f516ce769745a38154a76ab1cc31d9f87f1c4ea5e448f6548fea4c4 443B / 443B 0.3s done
+#7 sha256:e868d1035e5072f0e369d44b840e8532b9500f7cc74aa8c908ccd2e1b9898eb3 1.05MB / 1.26MB 0.5s
+#7 sha256:e868d1035e5072f0e369d44b840e8532b9500f7cc74aa8c908ccd2e1b9898eb3 1.26MB / 1.26MB 0.5s done
+#7 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 4.19MB / 56.25MB 0.9s
+#7 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 7.34MB / 56.25MB 1.2s
+#7 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 11.53MB / 56.25MB 1.5s
+#7 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 15.73MB / 56.25MB 1.8s
+#7 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 18.87MB / 56.25MB 2.1s
+#7 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 23.07MB / 56.25MB 2.4s
+#7 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 26.21MB / 56.25MB 2.7s
+#7 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 31.46MB / 56.25MB 3.0s
+#7 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 34.60MB / 56.25MB 3.2s
+#7 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 38.80MB / 56.25MB 3.5s
+#7 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 42.99MB / 56.25MB 4.5s
+#7 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 46.14MB / 56.25MB 4.8s
+#7 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 50.33MB / 56.25MB 5.1s
+#7 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 53.48MB / 56.25MB 5.4s
+#7 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 56.25MB / 56.25MB 6.6s done
+#7 extracting sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1
+#7 extracting sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 0.7s done
+#7 DONE 7.4s
+
+#7 [stage-0 1/6] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#7 extracting sha256:e868d1035e5072f0e369d44b840e8532b9500f7cc74aa8c908ccd2e1b9898eb3 0.0s done
+#7 extracting sha256:177fffbd7f516ce769745a38154a76ab1cc31d9f87f1c4ea5e448f6548fea4c4 done
+#7 DONE 7.4s
+
+#8 [stage-0 2/6] WORKDIR /app
+#8 DONE 0.1s
+
+#9 [stage-0 3/6] COPY --from=certs ca-bundle.pem /tmp/ca-bundle.pem
+#9 DONE 0.0s
+
+#10 [stage-0 4/6] COPY package.json package-lock.json ./
+#10 DONE 0.0s
+
+#11 [stage-0 5/6] RUN NODE_EXTRA_CA_CERTS=/tmp/ca-bundle.pem npm ci --omit=dev && rm /tmp/ca-bundle.pem
+#11 1.165 
+#11 1.165 added 81 packages, and audited 82 packages in 977ms
+#11 1.165 
+#11 1.165 13 packages are looking for funding
+#11 1.165   run `npm fund` for details
+#11 1.172 
+#11 1.172 10 vulnerabilities (5 low, 2 moderate, 3 high)
+#11 1.172 
+#11 1.172 To address issues that do not require attention, run:
+#11 1.172   npm audit fix
+#11 1.172 
+#11 1.172 To address all issues, run:
+#11 1.172   npm audit fix --force
+#11 1.172 
+#11 1.172 Run `npm audit` for details.
+#11 1.173 npm notice
+#11 1.173 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#11 1.173 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#11 1.173 npm notice To update run: npm install -g npm@12.2.3
+#11 1.173 npm notice
+#11 DONE 1.2s
+
+#12 [stage-0 6/6] COPY . .
+#12 DONE 0.0s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.2s done
+#13 exporting manifest sha256:f380919b02382e1707a17da160b7c4f52ccd137532e35fb442f6ddbef782a431 done
+#13 exporting config sha256:09b3154f97689fafac29b6b3d699ce288e20a47ac8786e43d0565e3c865545e1 done
+#13 exporting attestation manifest sha256:c0caff127f7099c794fa3905e21677902a128f8e8d014e29150636ef0ffc9d07 done
+#13 exporting manifest list sha256:ee3e2eb4168a7a526a4a0605eac233f18ce71588b124a6fdd9600b2d5b2ba7fc done
+#13 naming to docker.io/library/board-year4:test done
+#13 unpacking to docker.io/library/board-year4:test
+#13 unpacking to docker.io/library/board-year4:test 0.2s done
+#13 DONE 0.5s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/wy2dy1v1ye6dprg6q24940df8
+build_exit=0 
+===BUILD board-expert=== 
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 506B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24-alpine
+#2 DONE 0.0s
+
+#3 [context certs] load .dockerignore
+#3 transferring certs: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 77B done
+#4 DONE 0.0s
+
+#5 [stage-0 1/8] FROM docker.io/library/node:24-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f
+#5 resolve docker.io/library/node:24-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 60.54kB done
+#6 DONE 0.0s
+
+#7 [context certs] load from client
+#7 transferring certs: 245.82kB 0.0s done
+#7 DONE 0.0s
+
+#8 [stage-0 2/8] WORKDIR /app
+#8 CACHED
+
+#9 [stage-0 3/8] COPY --from=certs ca-bundle.pem /tmp/ca-bundle.pem
+#9 CACHED
+
+#10 [stage-0 4/8] COPY package.json package-lock.json ./
+#10 DONE 0.0s
+
+#11 [stage-0 5/8] RUN NODE_EXTRA_CA_CERTS=/tmp/ca-bundle.pem npm ci --omit=dev --ignore-scripts     && rm /tmp/ca-bundle.pem     && npm cache clean --force
+#11 1.442 
+#11 1.442 added 75 packages, and audited 76 packages in 1s
+#11 1.442 
+#11 1.442 34 packages are looking for funding
+#11 1.442   run `npm fund` for details
+#11 1.443 
+#11 1.443 found 0 vulnerabilities
+#11 1.446 npm notice
+#11 1.446 npm notice New major version of npm available! 11.19.1 -> 12.2.3
+#11 1.446 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#11 1.446 npm notice To update run: npm install -g npm@12.2.3
+#11 1.446 npm notice
+#11 1.535 npm warn using --force Recommended protections disabled.
+#11 DONE 1.7s
+
+#12 [stage-0 6/8] COPY --chown=node:node server.js db.js password.js ./
+#12 DONE 0.1s
+
+#13 [stage-0 7/8] COPY --chown=node:node views ./views
+#13 DONE 0.0s
+
+#14 [stage-0 8/8] COPY --chown=node:node public ./public
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.2s done
+#15 exporting manifest sha256:11af772a668f9cfa7086b3de1f6151e604593816f4afc791517eda16e5cd0175 done
+#15 exporting config sha256:95326d8c04549ba8af90706e674062c7589faead2354ad6ffeda26b3bc12db5c done
+#15 exporting attestation manifest sha256:0786d03e5ed1be58e7ae924fa227fa9b05d9e2993f0e0fa3ba2a97ed3c3659f1 done
+#15 exporting manifest list sha256:6ae334df1128de432f95073eef63cb3afeaff1ad18ad4abbe335af0b2568a0b1 done
+#15 naming to docker.io/library/board-expert:test done
+#15 unpacking to docker.io/library/board-expert:test 0.1s done
+#15 DONE 0.4s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/wqp0zkj0hs712ivy751bodfys
+build_exit=0 
+9e298f5ff4bcb279ae2244e59d65f6d869831863d049203b871acc41aa2cf2ff
+a336cac8512bf657f6f387de9220cabf69c44942fae393a06141623a63461c40
+93b814ad3be99e849686d7d8a2572a4e00caf3828953afbfe9456acb1e0aab47
+board-expert Up 7 seconds
+board-year4 Up 8 seconds
+board-year1 Up 8 seconds
+===SCAN BoardYear1=== 
+
+(process:9548): GLib-GIO-WARNING **: 13:28:20.490: Unexpectedly, UWP app `Microsoft.OutlookForWindows_1.2026.818.100_x64__8wekyb3d8bbwe' (AUMId `Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows') supports 5 extensions but has no verbs
+
+(process:9548): GLib-GIO-WARNING **: 13:28:20.698: Unexpectedly, UWP app `PythonSoftwareFoundation.PythonManager_26.4.240.0_x64__3847v3x7pw1km' (AUMId `PythonSoftwareFoundation.PythonManager_3847v3x7pw1km!Python.Exe') supports 4 extensions but has no verbs
+
+(process:9548): GLib-GIO-WARNING **: 13:28:20.698: Unexpectedly, UWP app `PythonSoftwareFoundation.PythonManager_26.4.240.0_x64__3847v3x7pw1km' (AUMId `PythonSoftwareFoundation.PythonManager_3847v3x7pw1km!Pythonw.Exe') supports 2 extensions but has no verbs
+
+(process:9548): GLib-GIO-WARNING **: 13:28:20.713: Unexpectedly, UWP app `DBeaverCorp.DBeaverCE_26.2.3.0_x64__1b7tdvn0p0f9y' (AUMId `DBeaverCorp.DBeaverCE_1b7tdvn0p0f9y!DBeaver') supports 1 extensions but has no verbs
+
+(process:9548): GLib-GIO-WARNING **: 13:28:20.730: Unexpectedly, UWP app `Clipchamp.Clipchamp_4.7.10220.0_x64__yxz26nhyzhsrt' (AUMId `Clipchamp.Clipchamp_yxz26nhyzhsrt!App') supports 41 extensions but has no verbs
+
+(process:9548): GLib-GIO-WARNING **: 13:28:20.878: Unexpectedly, UWP app `Microsoft.ScreenSketch_11.2609.15.0_x64__8wekyb3d8bbwe' (AUMId `Microsoft.ScreenSketch_8wekyb3d8bbwe!App') supports 29 extensions but has no verbs
+สร้าง Project ใหม่: BoardYear1
+สร้าง ScanJob id: 66 | สแกน: sast, dependency, container, dast
+
+[semgrep] เริ่มสแกน (ScanRun id: 136)
+[semgrep] เพิ่มใหม่ 14 | อัปเดต 0 | แก้ไขแล้ว 0
+
+[trivy-dep] เริ่มสแกน (ScanRun id: 137)
+[trivy-dep] เพิ่มใหม่ 23 | อัปเดต 0 | แก้ไขแล้ว 0
+
+[trivy-container] เริ่มสแกน (ScanRun id: 138)
+[trivy-container] เพิ่มใหม่ 9407 | อัปเดต 0 | แก้ไขแล้ว 0
+
+[zap] เริ่มสแกน (ScanRun id: 139)
+[zap] เพิ่มใหม่ 37 | อัปเดต 0 | แก้ไขแล้ว 0
+
+=== จับคู่ CWE -> OWASP Top 10 ===
+จำนวน Finding ที่ owasp_category ว่างอยู่: 5071
+อัปเดตสำเร็จ: 1601 รายการ
+หา mapping ไม่เจอ: 3470 รายการ
+
+=== ดึงคะแนน EPSS จาก FIRST.org ===
+ดึง EPSS ได้ 6347 CVE | อัปเดต risk score 9302 จาก 9430 finding
+
+=== สร้างรายงาน ===
+จำนวนแยกตาม severity: [('medium', 5264), ('info', 96), ('critical', 41), ('high', 1340), ('low', 2740)]
+
+--- Top 5 Finding ที่อันตรายที่สุด ---
+brotli: Out-of-Bounds Write in Google Brotli Decoder | risk_score: 10.0  | tool: trivy-container
+sqlite: heap out-of-bound read in function rtreenode() | risk_score: 10.0  | tool: trivy-container
+ejs: server-side template injection in outputFunctionName | risk_score: 10.0  | tool: trivy-container, trivy-dep
+sqlite: Integer Truncation in SQLite | risk_score: 9.55  | tool: trivy-container
+zlib: integer overflow and resultant heap-based buffer overflow in zipOpenNewFileInZip4_6 | risk_score: 9.5  | tool: trivy-container
+
+สร้างรายงานสำเร็จที่ C:\Users\Jacop\OneDrive\Desktop\Endproject\Allprojects\Projects\reports\BoardYear1_20261118_132821
+  - dashboard.html (เปิดในเบราว์เซอร์)
+  - report.html
+  - security_report.pdf
+
+ScanJob 66 สถานะ: completed
+scan_exit=0 
+===SCAN BoardYear4=== 
+
+(process:35984): GLib-GIO-WARNING **: 13:30:05.095: Unexpectedly, UWP app `Microsoft.OutlookForWindows_1.2026.818.100_x64__8wekyb3d8bbwe' (AUMId `Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows') supports 5 extensions but has no verbs
+
+(process:35984): GLib-GIO-WARNING **: 13:30:05.292: Unexpectedly, UWP app `PythonSoftwareFoundation.PythonManager_26.4.240.0_x64__3847v3x7pw1km' (AUMId `PythonSoftwareFoundation.PythonManager_3847v3x7pw1km!Python.Exe') supports 4 extensions but has no verbs
+
+(process:35984): GLib-GIO-WARNING **: 13:30:05.292: Unexpectedly, UWP app `PythonSoftwareFoundation.PythonManager_26.4.240.0_x64__3847v3x7pw1km' (AUMId `PythonSoftwareFoundation.PythonManager_3847v3x7pw1km!Pythonw.Exe') supports 2 extensions but has no verbs
+
+(process:35984): GLib-GIO-WARNING **: 13:30:05.306: Unexpectedly, UWP app `DBeaverCorp.DBeaverCE_26.2.3.0_x64__1b7tdvn0p0f9y' (AUMId `DBeaverCorp.DBeaverCE_1b7tdvn0p0f9y!DBeaver') supports 1 extensions but has no verbs
+
+(process:35984): GLib-GIO-WARNING **: 13:30:05.327: Unexpectedly, UWP app `Clipchamp.Clipchamp_4.7.10220.0_x64__yxz26nhyzhsrt' (AUMId `Clipchamp.Clipchamp_yxz26nhyzhsrt!App') supports 41 extensions but has no verbs
+
+(process:35984): GLib-GIO-WARNING **: 13:30:05.473: Unexpectedly, UWP app `Microsoft.ScreenSketch_11.2609.15.0_x64__8wekyb3d8bbwe' (AUMId `Microsoft.ScreenSketch_8wekyb3d8bbwe!App') supports 29 extensions but has no verbs
+สร้าง Project ใหม่: BoardYear4
+สร้าง ScanJob id: 67 | สแกน: sast, dependency, container, dast
+
+[semgrep] เริ่มสแกน (ScanRun id: 140)
+[semgrep] เพิ่มใหม่ 8 | อัปเดต 0 | แก้ไขแล้ว 0
+
+[trivy-dep] เริ่มสแกน (ScanRun id: 141)
+[trivy-dep] เพิ่มใหม่ 17 | อัปเดต 0 | แก้ไขแล้ว 0
+
+[trivy-container] เริ่มสแกน (ScanRun id: 142)
+[trivy-container] เพิ่มใหม่ 42 | อัปเดต 0 | แก้ไขแล้ว 0
+
+[zap] เริ่มสแกน (ScanRun id: 143)
+[zap] เพิ่มใหม่ 26 | อัปเดต 0 | แก้ไขแล้ว 0
+
+=== จับคู่ CWE -> OWASP Top 10 ===
+จำนวน Finding ที่ owasp_category ว่างอยู่: 84
+อัปเดตสำเร็จ: 80 รายการ
+หา mapping ไม่เจอ: 4 รายการ
+
+=== ดึงคะแนน EPSS จาก FIRST.org ===
+ดึง EPSS ได้ 40 CVE | อัปเดต risk score 59 จาก 59 finding
+
+=== สร้างรายงาน ===
+จำนวนแยกตาม severity: [('high', 22), ('info', 3), ('low', 27), ('medium', 41)]
+
+--- Top 5 Finding ที่อันตรายที่สุด ---
+ip-address: ip-address: Inconsistent IP address parsing leads to Server-Side Request Forgery (SSRF)  | risk_score: 7.81  | tool: trivy-container
+path-to-regexp: Backtracking regular expressions cause ReDoS | risk_score: 7.28  | tool: trivy-container, trivy-dep
+path-to-regexp: path-to-regexp Unpatched `path-to-regexp` ReDoS in 0.1.x | risk_score: 7.27  | tool: trivy-container, trivy-dep
+body-parser: Denial of Service Vulnerability in body-parser | risk_score: 7.27  | tool: trivy-container, trivy-dep
+path-to-regexp: path-to-regexp: Denial of Service via catastrophic backtracking from malformed URL p | risk_score: 7.27  | tool: trivy-container, trivy-dep
+
+สร้างรายงานสำเร็จที่ C:\Users\Jacop\OneDrive\Desktop\Endproject\Allprojects\Projects\reports\BoardYear4_20261118_133004
+  - dashboard.html (เปิดในเบราว์เซอร์)
+  - report.html
+  - security_report.pdf
+
+ScanJob 67 สถานะ: completed
+scan_exit=0 
+===SCAN BoardExpert=== 
+
+(process:3868): GLib-GIO-WARNING **: 13:30:43.181: Unexpectedly, UWP app `Microsoft.OutlookForWindows_1.2026.818.100_x64__8wekyb3d8bbwe' (AUMId `Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows') supports 5 extensions but has no verbs
+
+(process:3868): GLib-GIO-WARNING **: 13:30:43.339: Unexpectedly, UWP app `PythonSoftwareFoundation.PythonManager_26.4.240.0_x64__3847v3x7pw1km' (AUMId `PythonSoftwareFoundation.PythonManager_3847v3x7pw1km!Python.Exe') supports 4 extensions but has no verbs
+
+(process:3868): GLib-GIO-WARNING **: 13:30:43.339: Unexpectedly, UWP app `PythonSoftwareFoundation.PythonManager_26.4.240.0_x64__3847v3x7pw1km' (AUMId `PythonSoftwareFoundation.PythonManager_3847v3x7pw1km!Pythonw.Exe') supports 2 extensions but has no verbs
+
+(process:3868): GLib-GIO-WARNING **: 13:30:43.361: Unexpectedly, UWP app `DBeaverCorp.DBeaverCE_26.2.3.0_x64__1b7tdvn0p0f9y' (AUMId `DBeaverCorp.DBeaverCE_1b7tdvn0p0f9y!DBeaver') supports 1 extensions but has no verbs
+
+(process:3868): GLib-GIO-WARNING **: 13:30:43.375: Unexpectedly, UWP app `Clipchamp.Clipchamp_4.7.10220.0_x64__yxz26nhyzhsrt' (AUMId `Clipchamp.Clipchamp_yxz26nhyzhsrt!App') supports 41 extensions but has no verbs
+
+(process:3868): GLib-GIO-WARNING **: 13:30:43.492: Unexpectedly, UWP app `Microsoft.ScreenSketch_11.2609.15.0_x64__8wekyb3d8bbwe' (AUMId `Microsoft.ScreenSketch_8wekyb3d8bbwe!App') supports 29 extensions but has no verbs
+สร้าง Project ใหม่: BoardExpert
+สร้าง ScanJob id: 68 | สแกน: sast, dependency, container, dast
+
+[semgrep] เริ่มสแกน (ScanRun id: 144)
+[semgrep] เพิ่มใหม่ 5 | อัปเดต 0 | แก้ไขแล้ว 0
+
+[trivy-dep] เริ่มสแกน (ScanRun id: 145)
+[trivy-dep] เพิ่มใหม่ 0 | อัปเดต 0 | แก้ไขแล้ว 0
+
+[trivy-container] เริ่มสแกน (ScanRun id: 146)
+[trivy-container] เพิ่มใหม่ 24 | อัปเดต 0 | แก้ไขแล้ว 0
+
+[zap] เริ่มสแกน (ScanRun id: 147)
+[zap] เพิ่มใหม่ 12 | อัปเดต 0 | แก้ไขแล้ว 0
+
+=== จับคู่ CWE -> OWASP Top 10 ===
+จำนวน Finding ที่ owasp_category ว่างอยู่: 32
+อัปเดตสำเร็จ: 26 รายการ
+หา mapping ไม่เจอ: 6 รายการ
+
+=== ดึงคะแนน EPSS จาก FIRST.org ===
+ดึง EPSS ได้ 23 CVE | อัปเดต risk score 24 จาก 24 finding
+
+=== สร้างรายงาน ===
+จำนวนแยกตาม severity: [('high', 10), ('info', 6), ('low', 1), ('medium', 24)]
+
+--- Top 5 Finding ที่อันตรายที่สุด ---
+undici: undici: Certificate validation bypass via dropped TLS options in Agent | risk_score: 8.06  | tool: trivy-container
+musl: musl: Arbitrary code execution via integer overflow in regcomp | risk_score: 7.57  | tool: trivy-container
+zlib: zlib: Heap buffer overflow in gz_vacate() allows arbitrary code execution | risk_score: 7.56  | tool: trivy-container
+undici: undici: Denial of Service via TLS renegotiation with mismatched certificate | risk_score: 7.26  | tool: trivy-container
+brace-expansion: brace-expansion: Denial of Service via stack exhaustion from crafted brace patterns | risk_score: 7.26  | tool: trivy-container
+
+สร้างรายงานสำเร็จที่ C:\Users\Jacop\OneDrive\Desktop\Endproject\Allprojects\Projects\reports\BoardExpert_20261118_133042
+  - dashboard.html (เปิดในเบราว์เซอร์)
+  - report.html
+  - security_report.pdf
+
+ScanJob 68 สถานะ: completed
+scan_exit=0 
+===DONE Wed 11/18/2026 13:30:43.84=== 

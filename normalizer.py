@@ -1,4 +1,6 @@
 import hashlib
+
+from references import pick_references
 import os
 import re
 from urllib.parse import urlsplit, urlunsplit
@@ -14,6 +16,13 @@ def semgrep_code_key(raw: dict) -> str:
     if lines and lines != "requires login":
         return " ".join(lines.split())
     return f"line:{raw['start']['line']}"
+
+def html_to_text(value: str | None) -> str:
+    # ZAP ส่งคำอธิบายเป็น HTML แปลงเป็นข้อความธรรมดา โดยให้แต่ละย่อหน้าขึ้นบรรทัดใหม่
+    text = re.sub(r"</p>\s*<p>|<br\s*/?>", "\n", value or "")
+    text = re.sub("<[^<]+?>", "", text)
+    return "\n".join(line.strip() for line in text.splitlines() if line.strip())
+
 
 def as_list(value) -> list:
     # Semgrep metadata: some rules use a list, some use a single string
@@ -93,6 +102,11 @@ def normalize_trivy_finding(raw: dict) -> dict:
                 "installed_version": raw.get("InstalledVersion"),
                 "fixed_version": raw.get("FixedVersion"),
                 "cve_id": cve_id,
+                # PURL บอกชนิดแพ็กเกจ (npm, pypi, ...) ใช้สร้างคำสั่งอัปเกรดที่ถูกต้อง
+                "purl": (raw.get("PkgIdentifier") or {}).get("PURL"),
+                # รหัส GHSA ใช้ดึงวิธีแก้อื่นจากประกาศของ GitHub และลิงก์อ้างอิงให้ผู้อ่านตรวจสอบเอง
+                "vendor_ids": [v for v in raw.get("VendorIDs") or [] if isinstance(v, str)][:5],
+                "references": pick_references(raw.get("References")),
             },
         },
         "fingerprint": make_dependency_fingerprint(package_name, cve_id, raw.get("InstalledVersion")),
@@ -129,7 +143,13 @@ def normalize_trivy_container_finding(raw: dict, image_ref: str) -> dict:
                 "os_package": package_name,
                 "installed_version": raw.get("InstalledVersion"),
                 "fixed_version": raw.get("FixedVersion"),
-                "cve_id": cve_id
+                "cve_id": cve_id,
+                # PURL บอกว่าเป็นแพ็กเกจของระบบปฏิบัติการ (apk, deb) หรือไลบรารี (npm) วิธีแก้ต่างกัน
+                "purl": (raw.get("PkgIdentifier") or {}).get("PURL"),
+                # ตำแหน่งไฟล์ใน image บอกได้ว่าเป็นไลบรารีของแอป หรือมากับเครื่องมือของ base image (เช่น npm)
+                "pkg_path": raw.get("PkgPath"),
+                "vendor_ids": [v for v in raw.get("VendorIDs") or [] if isinstance(v, str)][:5],
+                "references": pick_references(raw.get("References")),
             },
         },
         "fingerprint": make_dependency_fingerprint(f"{image_ref}:{package_name}", cve_id, raw.get("InstalledVersion")),
@@ -170,8 +190,11 @@ def normalize_zap_finding(alert: dict, instance: dict) -> dict:
     risk_code = alert.get("riskcode", "0")
     confidence_code = alert.get("confidence", "1")
 
-    description_raw = alert.get("desc", "")
-    description_clean = re.sub("<[^<]+?>", "", description_raw)
+    description_clean = html_to_text(alert.get("desc", ""))
+    # ZAP มีวิธีแก้เฉพาะของแต่ละการแจ้งเตือนมาด้วย ตรงกว่าคำแนะนำทั่วไปตาม CWE
+    solution = html_to_text(alert.get("solution", ""))
+    if solution.lower() in ("", "n/a", "none"):
+        solution = None
 
     return {
         "tool": "zap",
@@ -183,6 +206,7 @@ def normalize_zap_finding(alert: dict, instance: dict) -> dict:
         "cwe_id": clean_zap_cwe(alert.get("cweid")),
         "owasp_category": None,
         "confidence": ZAP_CONFIDENCE_MAP.get(confidence_code, "low"),
+        "remediation": solution,
         "location_type": "http_endpoint",
         "location": {
             "type": "http_endpoint",

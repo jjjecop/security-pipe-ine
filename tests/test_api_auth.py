@@ -37,3 +37,14 @@ def test_summary_requires_login_or_api_key(monkeypatch):
 def test_scan_job_list_requires_login_or_api_key(monkeypatch):
     monkeypatch.setenv("API_KEY", "test-key")
     assert client.get("/projects/NodeGoat/scan-jobs").status_code == 401
+
+
+@pytest.mark.parametrize("url", [
+    "/projects/NodeGoat/finding-groups",
+    "/projects/NodeGoat/findings/export",
+    "/projects/NodeGoat/trend",
+    "/findings/1",
+])
+def test_dashboard_data_requires_login_or_api_key(monkeypatch, url):
+    monkeypatch.setenv("API_KEY", "test-key")
+    assert client.get(url).status_code == 401

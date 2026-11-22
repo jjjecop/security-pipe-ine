@@ -8,6 +8,8 @@ from normalizer import (
     normalize_zap_finding,
 )
 from risk_scoring import normalize_severity, calculate_risk_score
+from dependency_paths import image_package_location, load_npm_lock, npm_dependency_info, read_dockerfile
+from code_context import RepoContext
 from scanners.sast import run_semgrep_scan
 from scanners.dependency import run_trivy_dependency_scan
 from scanners.container import run_trivy_container_scan
@@ -36,6 +38,8 @@ def save_finding_with_dedup(session, scan_run_id, project_id, normalized):
         existing.severity_normalized = severity_normalized
         existing.cvss_score = normalized.get("cvss_score")
         existing.cwe_id = normalized["cwe_id"]
+        existing.description = normalized["description"]
+        existing.remediation = normalized.get("remediation")
         # ใช้ EPSS เดิมที่ดึงไว้ เพื่อไม่ให้ risk score ตกลงทุกครั้งที่สแกนใหม่
         existing.risk_score = calculate_risk_score(severity_normalized, existing.cvss_score, existing.epss_score)
         return "update"
@@ -48,6 +52,7 @@ def save_finding_with_dedup(session, scan_run_id, project_id, normalized):
         tool_rule_id=normalized["tool_rule_id"],
         title=normalized["title"],
         description=normalized["description"],
+        remediation=normalized.get("remediation"),
         severity_normalized=severity_normalized,
         severity_native=normalized["severity_native"],
         cvss_score=normalized.get("cvss_score"),
@@ -98,40 +103,90 @@ def get_or_create_project(session, name, repo_path=None, target_url=None) -> Pro
     return project
 
 
-def collect_semgrep(repo_path):
+def collect_semgrep(repo_path, ctx: RepoContext | None = None):
     result = run_semgrep_scan(repo_path)
-    return [normalize_semgrep_finding(raw, base_path=repo_path) for raw in result.get("results", [])]
+    ctx = ctx or RepoContext(repo_path)
+    normalized = []
+    for raw in result.get("results", []):
+        finding = normalize_semgrep_finding(raw, base_path=repo_path)
+        code = finding["location"]["code"]
+        # Semgrep แบบไม่ login ไม่ส่งโค้ดมาให้ จึงอ่านบรรทัดจริงจากไฟล์เอง
+        snippet = ctx.snippet(code.get("file_path"), code.get("line_start"), code.get("line_end"))
+        if snippet:
+            code["snippet"] = snippet
+        hints = ctx.hints()
+        if hints:
+            code["app_hints"] = hints
+        normalized.append(finding)
+    return normalized
 
 
-def collect_trivy_dependency(repo_path):
+def add_npm_info(detail: dict, lock: dict | None, name_key: str, ctx: RepoContext | None = None) -> None:
+    # บอกว่าแพ็กเกจอยู่ใน package.json เอง หรือถูกไลบรารีตัวไหนดึงเข้ามา ใช้บอกว่าต้องแก้ที่ไหน
+    if not (detail.get("purl") or "").startswith("pkg:npm/"):
+        return
+    name = detail.get(name_key)
+    info = npm_dependency_info(lock, name, detail.get("installed_version")) if lock else None
+    if info:
+        detail["npm"] = info
+    # โค้ดของแอปเรียกใช้ไลบรารีนี้ที่ไหน ถ้าถูกดึงมาผ่านไลบรารีอื่น ให้ดูตัวที่แอปเรียกใช้จริง (ตัวแรกของเส้นทาง)
+    if ctx is not None:
+        used = info["chain"][0] if info else name
+        usage = ctx.usage(used)
+        if usage is not None:
+            detail["usage_of"] = used
+            detail["usage"] = usage
+
+
+def collect_trivy_dependency(repo_path, ctx: RepoContext | None = None):
     result = run_trivy_dependency_scan(repo_path)
     normalized = []
     if not result.get("Results"):
         # Trivy ไม่พบไฟล์รายการไลบรารี (เช่น package-lock.json) จึงไม่มีอะไรให้ตรวจ
         # ต้องบอกผู้ใช้ เพราะผล 0 รายการแบบนี้ไม่ได้แปลว่าไม่มีช่องโหว่
         print("[trivy-dep] คำเตือน: ไม่พบไฟล์รายการไลบรารีที่ Trivy อ่านได้ ผลการสแกนประเภทนี้จึงว่าง")
+    lock = load_npm_lock(repo_path)
     for res in result.get("Results") or []:
         for raw in res.get("Vulnerabilities") or []:
-            normalized.append(normalize_trivy_finding(raw))
+            finding = normalize_trivy_finding(raw)
+            add_npm_info(finding["location"]["dependency"], lock, "package_name", ctx)
+            normalized.append(finding)
     return normalized
 
 
-def collect_trivy_container(image):
+def collect_trivy_container(image, repo_path=None, ctx: RepoContext | None = None):
     result = run_trivy_container_scan(image)
+    # ถ้าสั่งสแกนซอร์สโค้ดมาด้วย ใช้ Dockerfile และ package-lock.json ของโปรเจกต์นั้นบอกตำแหน่งที่ต้องแก้
+    # ถือว่า image ถูก build จาก Dockerfile ในโฟลเดอร์ซอร์สโค้ด ซึ่งเป็นกรณีปกติ
+    lock = load_npm_lock(repo_path)
+    dockerfile = read_dockerfile(repo_path)
     normalized = []
     for res in result.get("Results") or []:
         for raw in res.get("Vulnerabilities") or []:
-            normalized.append(normalize_trivy_container_finding(raw, image))
+            finding = normalize_trivy_container_finding(raw, image)
+            detail = finding["location"]["container_image"]
+            if dockerfile:
+                detail["dockerfile"] = dockerfile
+            place = image_package_location(detail.get("pkg_path"))
+            if place and not place["global_tool"]:
+                add_npm_info(detail, lock, "os_package", ctx)
+            normalized.append(finding)
     return normalized
 
 
-def collect_zap(target_url):
+def collect_zap(target_url, ctx: RepoContext | None = None):
     result = run_zap_baseline_scan(target_url)
+    # ถ้าสั่งสแกนซอร์สโค้ดมาด้วย เก็บโครงสร้างของแอป (สร้าง app ที่ไหน ใช้ helmet หรือยัง)
+    # ไว้บอกว่าต้องแก้ไฟล์ไหน บรรทัดไหน ถือว่าเว็บที่สแกนรันจากซอร์สโค้ดนั้น
+    hints = ctx.hints() if ctx is not None else None
     normalized = []
     for site in result.get("site") or []:
         for alert in site.get("alerts") or []:
             for instance in alert.get("instances") or []:
-                normalized.append(normalize_zap_finding(alert, instance))
+                finding = normalize_zap_finding(alert, instance)
+                if hints:
+                    finding["location"]["http_endpoint"]["app_hints"] = hints
+                normalized.append(finding)
     return normalized
 
 
@@ -206,11 +261,13 @@ def execute_scan_job(session: Session, scan_job: ScanJob, project: Project, repo
     scan_job.status = "running"
     session.commit()
 
+    # อ่านโค้ดของโปรเจกต์ครั้งเดียว ใช้ร่วมกันทุกเครื่องมือ
+    ctx = RepoContext(repo_path) if repo_path else None
     plan = {
-        "sast": ("semgrep", lambda: collect_semgrep(repo_path)),
-        "dependency": ("trivy-dep", lambda: collect_trivy_dependency(repo_path)),
-        "container": ("trivy-container", lambda: collect_trivy_container(image)),
-        "dast": ("zap", lambda: collect_zap(target_url)),
+        "sast": ("semgrep", lambda: collect_semgrep(repo_path, ctx)),
+        "dependency": ("trivy-dep", lambda: collect_trivy_dependency(repo_path, ctx)),
+        "container": ("trivy-container", lambda: collect_trivy_container(image, repo_path, ctx)),
+        "dast": ("zap", lambda: collect_zap(target_url, ctx)),
     }
 
     results = []

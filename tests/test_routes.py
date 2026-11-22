@@ -1,8 +1,22 @@
-from main import app, get_scan_job, list_findings, list_scan_jobs, project_summary
+from main import (
+    app,
+    export_findings_csv,
+    get_finding,
+    get_scan_job,
+    list_finding_groups,
+    list_findings,
+    list_scan_jobs,
+    project_summary,
+    project_trend,
+)
 
 # กันบั๊ก decorator หลุดไปติดฟังก์ชันอื่นตอนวางโค้ด: URL ต้องชี้ไปที่ฟังก์ชันของมันเอง
 EXPECTED_GET_ROUTES = {
     "/projects/{project_name}/findings": list_findings,
+    "/projects/{project_name}/finding-groups": list_finding_groups,
+    "/projects/{project_name}/findings/export": export_findings_csv,
+    "/projects/{project_name}/trend": project_trend,
+    "/findings/{finding_id}": get_finding,
     "/projects/{project_name}/summary": project_summary,
     "/projects/{project_name}/scan-jobs": list_scan_jobs,
     "/scan-jobs/{job_id}": get_scan_job,

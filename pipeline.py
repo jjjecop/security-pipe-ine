@@ -1,6 +1,7 @@
 from save_findings import execute_scan_job
 from apply_cwe_mapping import apply_cwe_mapping
 from epss import apply_epss
+from advisories import apply_advisories
 from generate_remediation import generate_remediation, get_project_cwe_ids
 from generate_report import generate_report
 
@@ -31,6 +32,15 @@ def run_full_pipeline(
             session.rollback()
             print(f"ดึง EPSS ไม่สำเร็จ: {e}")
             print("ยังสร้างรายงานต่อได้ แต่ risk score จะไม่รวม EPSS")
+
+        # ใช้ internet เหมือน EPSS จึงปิดพร้อมกันด้วย --no-epss
+        print("\n=== ดึงวิธีแก้อื่นจากประกาศช่องโหว่ (GitHub Advisory, Red Hat) ===")
+        try:
+            apply_advisories(session, project.id)
+        except Exception as e:
+            session.rollback()
+            print(f"ดึงประกาศช่องโหว่ไม่สำเร็จ: {e}")
+            print("ยังสร้างรายงานต่อได้ แต่จะไม่มีวิธีแก้จากประกาศ")
 
     if with_remediation:
         print("\n=== สร้างคำแนะนำการแก้ไขด้วย Gemini ===")

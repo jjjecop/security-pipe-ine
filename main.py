@@ -1,5 +1,8 @@
+import csv
+import io
 import logging
 import os
+import re
 import secrets
 from typing import Literal
 
@@ -7,7 +10,7 @@ import redis
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.security import APIKeyHeader
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from starlette.middleware.sessions import SessionMiddleware
 
 from sqlalchemy import String, cast, func, or_, text
@@ -15,13 +18,27 @@ from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from db import engine
-from models import Finding, Project, Report, ScanJob, ScanRun, User, utc_now
+from models import CweOwaspMapping, Finding, Project, Report, ScanJob, ScanRun, User, utc_now
 from auth import LoginRateLimiter, SessionStore, hash_password, verify_password
 from pydantic import BaseModel, Field
 from save_findings import create_scan_job, get_or_create_project
 from scan_policy import is_path_inside, is_url_allowed, resolve_scans, split_setting
 from scan_queue import enqueue_scan
 from security_gate import SEVERITY_ORDER
+from apply_cwe_mapping import normalize_cwe_id
+from fix_advice import build_fix
+from report_cards import build_card
+from dashboard_data import (
+    build_trend,
+    count_by_owasp,
+    csv_safe,
+    describe_location,
+    fixed_version,
+    group_findings,
+    group_key,
+    is_fixable,
+    risk_level,
+)
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -150,19 +167,8 @@ def list_projects(session: Session = Depends(get_session)):
     ]
 
 
-@app.get("/projects/{project_name}/findings", dependencies=[Depends(require_auth)])
-def list_findings(
-    project_name: str,
-    status: str = "open",
-    severity: str | None = None,
-    tool: str | None = None,
-    q: str | None = Query(None, max_length=100),
-    limit: int = Query(50, ge=1, le=500),
-    offset: int = Query(0, ge=0),
-    session: Session = Depends(get_session),
-):
-    project = get_project_or_404(session, project_name)
-
+def filtered_findings(session, project: Project, status: str, severity: str | None, tool: str | None, q: str | None):
+    # เงื่อนไขกรองชุดเดียว ใช้ทั้งรายการปกติ รายการแบบรวมกลุ่ม และไฟล์ CSV ผลจึงตรงกันเสมอ
     query = (
         session.query(Finding)
         .filter(Finding.project_id == project.id)
@@ -182,6 +188,22 @@ def list_findings(
                 cast(Finding.location, String).ilike(pattern, escape="\\"),
             )
         )
+    return query
+
+
+@app.get("/projects/{project_name}/findings", dependencies=[Depends(require_auth)])
+def list_findings(
+    project_name: str,
+    status: str = "open",
+    severity: str | None = None,
+    tool: str | None = None,
+    q: str | None = Query(None, max_length=100),
+    limit: int = Query(50, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+    session: Session = Depends(get_session),
+):
+    project = get_project_or_404(session, project_name)
+    query = filtered_findings(session, project, status, severity, tool, q)
 
     total = query.count()
     findings = (
@@ -216,6 +238,149 @@ def list_findings(
     }
 
 
+@app.get("/projects/{project_name}/finding-groups", dependencies=[Depends(require_auth)])
+def list_finding_groups(
+    project_name: str,
+    status: str = "open",
+    severity: str | None = None,
+    tool: str | None = None,
+    q: str | None = Query(None, max_length=100),
+    limit: int = Query(20, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+    session: Session = Depends(get_session),
+):
+    # ช่องโหว่ชนิดเดียวกันที่พบหลายตำแหน่ง (เช่น ZAP เตือนเรื่องเดียวกันทุก URL) รวมเป็นแถวเดียว
+    project = get_project_or_404(session, project_name)
+    findings = filtered_findings(session, project, status, severity, tool, q).all()
+    groups = group_findings(findings)
+    return {
+        "total": len(groups),
+        "total_findings": len(findings),
+        "limit": limit,
+        "offset": offset,
+        "items": groups[offset : offset + limit],
+    }
+
+
+CSV_COLUMNS = [
+    "risk_score", "severity", "title", "tool", "rule_id", "cwe_id", "owasp_category",
+    "cvss_score", "epss_score", "location", "fixed_version", "first_seen", "last_seen",
+]
+
+
+@app.get("/projects/{project_name}/findings/export", dependencies=[Depends(require_auth)])
+def export_findings_csv(
+    project_name: str,
+    status: str = "open",
+    severity: str | None = None,
+    tool: str | None = None,
+    q: str | None = Query(None, max_length=100),
+    session: Session = Depends(get_session),
+):
+    project = get_project_or_404(session, project_name)
+    findings = (
+        filtered_findings(session, project, status, severity, tool, q)
+        .order_by(Finding.risk_score.desc().nulls_last(), Finding.id)
+        .all()
+    )
+
+    buffer = io.StringIO()
+    writer = csv.writer(buffer)
+    writer.writerow(CSV_COLUMNS)
+    for f in findings:
+        row = [
+            f.risk_score, f.severity_normalized, f.title, f.tool, f.tool_rule_id, f.cwe_id, f.owasp_category,
+            f.cvss_score, f.epss_score, describe_location(f), fixed_version(f), f.first_seen, f.last_seen,
+        ]
+        writer.writerow([csv_safe(value) for value in row])
+
+    safe_name = re.sub(r"[^A-Za-z0-9_-]+", "_", project.name)
+    # ขึ้นต้นด้วย BOM เพื่อให้ Excel อ่านภาษาไทยเป็น UTF-8
+    return Response(
+        content="\ufeff" + buffer.getvalue(),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{safe_name}_findings.csv"'},
+    )
+
+
+def cwe_advice_for(finding: Finding, mapping: CweOwaspMapping | None) -> str | None:
+    # คำแนะนำทั่วไปตาม CWE ชุดเดียวกับในรายงาน PDF
+    if mapping is None or not mapping.remediation_workaround:
+        return None
+    location = finding.location or {}
+    detail = location.get("dependency") or location.get("container_image") or {}
+    package = detail.get("package_name") or detail.get("os_package")
+    return (
+        mapping.remediation_workaround
+        .replace("{package}", package or "library นี้")
+        .replace("{version}", detail.get("installed_version") or "ที่ใช้อยู่")
+    )
+
+
+MAX_DETAIL_LOCATIONS = 200
+
+
+@app.get("/findings/{finding_id}", dependencies=[Depends(require_auth)])
+def get_finding(finding_id: int, session: Session = Depends(get_session)):
+    finding = session.get(Finding, finding_id)
+    if finding is None:
+        raise HTTPException(status_code=404, detail=f"ไม่พบช่องโหว่ {finding_id}")
+
+    # ตำแหน่งอื่นที่พบช่องโหว่ชนิดเดียวกันในโปรเจกต์เดียวกัน
+    same_rule = (
+        Finding.tool_rule_id == finding.tool_rule_id
+        if finding.tool_rule_id
+        else (Finding.tool_rule_id.is_(None) & (Finding.title == finding.title))
+    )
+    siblings = (
+        session.query(Finding)
+        .filter(Finding.project_id == finding.project_id)
+        .filter(Finding.status == finding.status)
+        .filter(same_rule)
+        .order_by(Finding.risk_score.desc().nulls_last(), Finding.id)
+        .all()
+    )
+    cwe = normalize_cwe_id(finding.cwe_id) if finding.cwe_id else None
+    mapping = session.get(CweOwaspMapping, cwe) if cwe else None
+
+    cwe_advice = cwe_advice_for(finding, mapping)
+    fix = build_fix(siblings, cwe, cwe_advice)
+    return {
+        "id": finding.id,
+        "key": group_key(finding),
+        "title": finding.title,
+        "description": finding.description,
+        "tool": finding.tool,
+        "rule_id": finding.tool_rule_id,
+        "severity": finding.severity_normalized,
+        "severity_native": finding.severity_native,
+        "confidence": finding.confidence,
+        "risk_score": finding.risk_score,
+        "cvss_score": finding.cvss_score,
+        "epss_score": finding.epss_score,
+        "cwe_id": cwe,
+        "cwe_name": mapping.description if mapping else None,
+        "owasp_category": finding.owasp_category,
+        "status": finding.status,
+        "first_seen": finding.first_seen,
+        "last_seen": finding.last_seen,
+        "fix": fix,
+        # 5 หัวข้อเดียวกับรายงาน PDF: อะไร / ที่ไหน / แก้นอกจากอัปเดต / อัปเดต / อ้างอิง
+        "card": build_card(siblings, fix, cwe, mapping.description if mapping else None, cwe_advice),
+        "location_count": len(siblings),
+        "locations": [
+            {
+                "id": f.id,
+                "tool": f.tool,
+                "severity": f.severity_normalized,
+                "location": f.location,
+                "fixable": is_fixable(f),
+            }
+            for f in siblings[:MAX_DETAIL_LOCATIONS]
+        ],
+    }
+
+
 
 
 @app.get("/projects/{project_name}/summary", dependencies=[Depends(require_auth)])
@@ -246,6 +411,7 @@ def project_summary(project_name: str, session: Session = Depends(get_session)):
         .first()
     )
     last_scan = None
+    new_since_last_scan = None
     if last_job is not None:
         last_scan = {
             "id": last_job.id,
@@ -253,14 +419,45 @@ def project_summary(project_name: str, session: Session = Depends(get_session)):
             "triggered_by": last_job.triggered_by,
             "created_at": last_job.created_at,
         }
+        if last_job.created_at is not None:
+            # ช่องโหว่ที่พบครั้งแรกในการสแกนรอบล่าสุด
+            new_since_last_scan = open_findings.filter(Finding.first_seen >= last_job.created_at).count()
+
+    by_severity = {severity: severity_counts.get(severity, 0) for severity in SEVERITY_ORDER}
+    findings = open_findings.all()
 
     return {
         "project": project.name,
         "open_total": sum(severity_counts.values()),
-        "by_severity": {severity: severity_counts.get(severity, 0) for severity in SEVERITY_ORDER},
+        "by_severity": by_severity,
         "by_tool": tool_counts,
         "last_scan": last_scan,
+        "risk_level": risk_level(by_severity),
+        "unique_issues": len({group_key(f) for f in findings}),
+        "fixable": sum(1 for f in findings if is_fixable(f)),
+        "new_since_last_scan": new_since_last_scan,
+        "by_owasp": count_by_owasp(findings),
     }
+
+
+@app.get("/projects/{project_name}/trend", dependencies=[Depends(require_auth)])
+def project_trend(
+    project_name: str,
+    limit: int = Query(30, ge=2, le=100),
+    session: Session = Depends(get_session),
+):
+    # จำนวนช่องโหว่ที่เปิดอยู่ ณ ตอนจบการสแกนแต่ละรอบ อ่านจากสรุปที่บันทึกไว้ตอนสร้างรายงาน
+    project = get_project_or_404(session, project_name)
+    rows = (
+        session.query(Report.scan_job_id, ScanJob.created_at, Report.summary)
+        .join(ScanJob, Report.scan_job_id == ScanJob.id)
+        .filter(ScanJob.project_id == project.id)
+        .order_by(Report.scan_job_id.desc(), Report.id.desc())
+        .limit(limit * 3)
+        .all()
+    )
+    # เรียงจากเก่าไปใหม่ ฉบับล่าสุดของแต่ละงานอยู่ท้ายสุด จึงเป็นฉบับที่ถูกใช้
+    return build_trend(reversed(rows))[-limit:]
 
 
 @app.get("/projects/{project_name}/scan-jobs", dependencies=[Depends(require_auth)])
